@@ -1,43 +1,20 @@
 {
- "melydmoon": {
-  "nombre": "Xabu",
+ "omaru_tw": {
+  "nombre": "omaru_tw",
   "fragmentos": [
-   "01_ballena_02",
-   "01_ballena_03",
-   "01_ballena_04",
-   "01_ballena_06",
-   "02_festival_03",
-   "02_festival_09",
-   "02_festival_11",
-   "02_festival_13",
-   "03_descansando_05",
-   "03_descansando_09",
-   "03_descansando_11",
-   "03_descansando_14",
-   "04_lago_chocolate_01",
-   "04_lago_chocolate_05",
-   "04_lago_chocolate_06",
-   "04_lago_chocolate_09",
-   "05_gran_arbol_04",
-   "05_gran_arbol_05",
-   "05_gran_arbol_06",
-   "05_gran_arbol_08",
-   "06_casita_01",
-   "06_casita_07",
-   "06_casita_08",
-   "06_casita_09",
-   "07_melio_bosque_03",
-   "07_melio_bosque_04",
-   "07_melio_bosque_05",
-   "07_melio_bosque_07",
-   "08_mely_bosque_03",
-   "08_mely_bosque_05",
-   "08_mely_bosque_06",
-   "08_mely_bosque_09",
-   "09_cafeteria_01",
-   "09_cafeteria_02",
-   "09_cafeteria_03",
-   "09_cafeteria_11"
+   "02_festival_08"
+  ]
+ },
+ "melydmoon": {
+  "nombre": "MelyDmoon",
+  "fragmentos": [
+   "02_festival_08"
+  ]
+ },
+ "kasanekuroi": {
+  "nombre": "kasanekuroi",
+  "fragmentos": [
+   "01_ballena_08"
   ]
  }
 }
