@@ -5,8 +5,8 @@ header{padding:14px;text-align:center}h1{margin:0;text-shadow:0 0 18px #00cfff}
 input,button{padding:10px 16px;border-radius:999px;border:2px solid #315cff;background:#11143a;color:#fff;font-weight:700}
 button{background:#00cfff;color:#04111f;cursor:pointer}
 .escena{position:relative;width:min(1600px,100vw);aspect-ratio:16/9;margin:0 auto}
-.escena>img{width:100%;height:100%;object-fit:fill;display:block}
-.cuadro{position:absolute;cursor:pointer;overflow:hidden;background:#0a0c28}
+.escena>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:3;pointer-events:none}
+.cuadro{position:absolute;z-index:1;cursor:pointer;overflow:hidden;background:#0a0c28}
 .cuadro .rejilla{display:grid;width:100%;height:100%}
 .cuadro img{width:100%;height:100%;min-height:0;object-fit:fill;display:block}
 .gris{filter:grayscale(1) brightness(.55)}
@@ -18,7 +18,7 @@ button{background:#00cfff;color:#04111f;cursor:pointer}
 <header><h1>🐾 Cuartito de Mely</h1><p>Los nueve recuerdos de Eternia · escribe tu usuario de Twitch</p>
 <input id="usuario" placeholder="tu usuario de Twitch"> <button id="buscar">Ver mi colección</button>
 <p id="resumen"></p></header>
-<div class="escena" id="escena"><img src="cuarto.png" alt="Cuartito de Mely"></div>
+<div class="escena" id="escena"><img src="cuarto.png?v=2" alt="Cuartito de Mely"></div>
 <div id="zoom"><h2 id="zoomTitulo"></h2><div class="grande"><div class="rejilla" id="zoomRejilla"></div></div>
 <p id="zoomInfo"></p><button onclick="document.getElementById('zoom').style.display='none'">Volver al cuartito</button></div>
 <script>
