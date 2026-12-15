@@ -2,7 +2,20 @@
  "omaru_tw": {
   "nombre": "omaru_tw",
   "fragmentos": [
-   "02_festival_07"
+   "02_festival_07",
+   "09_cafeteria_12"
+  ]
+ },
+ "kasanekuroi": {
+  "nombre": "kasanekuroi",
+  "fragmentos": [
+   "09_cafeteria_12"
+  ]
+ },
+ "lisyvesper": {
+  "nombre": "lisyvesper",
+  "fragmentos": [
+   "09_cafeteria_12"
   ]
  }
 }
