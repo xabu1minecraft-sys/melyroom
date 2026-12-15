@@ -18,7 +18,7 @@ button{background:#00cfff;color:#04111f;cursor:pointer}
 .clicable{position:absolute;z-index:4;cursor:pointer;border:3px solid rgba(0,207,255,.35);border-radius:6px;transition:.2s}.clicable:hover{border-color:#aef4ff;box-shadow:0 0 35px #00cfff,0 0 70px rgba(0,207,255,.8), inset 0 0 35px rgba(0,207,255,.75)}</style></head><body>
 <header><h1>🐾 Cuartito de Mely</h1><p>Los nueve recuerdos de Eternia · escribe tu usuario de Twitch</p>
 <input id="usuario" placeholder="tu usuario de Twitch"> <button id="buscar">Ver mi colección</button>
-<p id="resumen"></p><p>👆 Dale clic a una imagen para ver tu colección en grande</p></header>
+<p id="resumen"></p><p>👆 Dale clic a una imagen para ver tu colección en grande</p><p><button id="musicaBtn">▶ Música de fondito</button></p><audio id="musica" src="musica.mp3" loop preload="none"></audio></header>
 <div class="escena" id="escena"><img src="cuarto.png?v=2" alt="Cuartito de Mely"></div>
 <div id="zoom"><h2 id="zoomTitulo"></h2><div class="grande"><div class="rejilla" id="zoomRejilla"></div></div>
 <p id="zoomInfo"></p><button onclick="document.getElementById('zoom').style.display='none'">Volver al cuartito</button></div>
@@ -75,6 +75,8 @@ async function cargar(){
  dibujar();
 }
 document.getElementById("buscar").onclick=cargar;
+const audio=document.getElementById("musica");audio.volume=.25;
+document.getElementById("musicaBtn").onclick=async()=>{try{if(audio.paused){await audio.play();document.getElementById("musicaBtn").textContent="⏸ Pausar música";}else{audio.pause();document.getElementById("musicaBtn").textContent="▶ Música de fondito";}}catch(e){document.getElementById("musicaBtn").textContent="🎵 Música próximamente";}};
 const q=new URLSearchParams(location.search).get("usuario");
 if(q)document.getElementById("usuario").value=q;
 cargar();
