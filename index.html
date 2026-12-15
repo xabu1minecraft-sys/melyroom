@@ -54,7 +54,7 @@ function dibujar(){
   const r=document.createElement("div");r.className="rejilla";d.appendChild(r);
   const tengo=rejilla(c,r);
   d.onclick=()=>{document.getElementById("zoom").style.display="flex";
-   document.getElementById("zoomTitulo").textContent=c.nombre;
+   document.getElementById("zoomTitulo").textContent=c.nombre;document.querySelector("#zoom .grande").style.width=c.cols===3?"min(620px,94vw,66vh)":"min(900px,94vw)";
    const t=rejilla(c,document.getElementById("zoomRejilla"));
    document.getElementById("zoomInfo").textContent=t+" / "+(c.cols*c.filas)+" fragmentos";};
   document.getElementById("escena").appendChild(d);
