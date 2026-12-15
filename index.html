@@ -10,15 +10,15 @@ button{background:#00cfff;color:#04111f;cursor:pointer}
 .cuadro .rejilla{display:grid;width:100%;height:100%}
 .cuadro img{width:100%;height:100%;min-height:0;object-fit:fill;display:block}
 .gris{filter:grayscale(1) brightness(.55)}
-.pieza{position:relative;min-height:0}.pieza img{width:100%;height:100%}.pieza span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:clamp(18px,3.2vw,44px);color:#fff;text-shadow:0 0 6px #000,0 0 12px #00cfff;opacity:0;pointer-events:none}.pieza:hover span,.pieza:active span,.pieza:focus span{opacity:1}
+.pieza{position:relative;min-height:0}.pieza img{width:100%;height:100%}.pieza span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:clamp(18px,3.2vw,44px);color:#fff;text-shadow:0 0 6px #000,0 0 12px #00cfff;opacity:0;pointer-events:none}.pieza:hover span,.pieza:active span,.pieza:focus span{opacity:1}#zoom .pieza span{opacity:1}
 #zoom{position:fixed;inset:0;background:rgba(3,4,20,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9;padding:20px}
 #zoom .grande{width:min(900px,94vw)}
 #zoom .rejilla{display:grid;width:100%}
 #zoom img{width:100%;height:100%;object-fit:fill;display:block}
-</style></head><body>
+.clicable{position:absolute;z-index:4;cursor:pointer;border:2px solid rgba(0,207,255,.0);border-radius:6px;transition:.2s}.clicable:hover{border-color:#00cfff;box-shadow:0 0 18px #00cfff, inset 0 0 18px rgba(0,207,255,.45)}</style></head><body>
 <header><h1>🐾 Cuartito de Mely</h1><p>Los nueve recuerdos de Eternia · escribe tu usuario de Twitch</p>
 <input id="usuario" placeholder="tu usuario de Twitch"> <button id="buscar">Ver mi colección</button>
-<p id="resumen"></p></header>
+<p id="resumen"></p><p>👆 Dale clic a una imagen para ver tu colección en grande</p></header>
 <div class="escena" id="escena"><img src="cuarto.png?v=2" alt="Cuartito de Mely"></div>
 <div id="zoom"><h2 id="zoomTitulo"></h2><div class="grande"><div class="rejilla" id="zoomRejilla"></div></div>
 <p id="zoomInfo"></p><button onclick="document.getElementById('zoom').style.display='none'">Volver al cuartito</button></div>
@@ -34,7 +34,7 @@ const COLECCIONES=[
  {clave:"03_descansando",nombre:"Descansando viendo el Gran Árbol",cols:5,filas:3,pos:[41.1,35.0,17.7,17.7]},
  {clave:"09_cafeteria",nombre:"Cafetería Eternia Raíz",cols:5,filas:3,pos:[60.0,35.0,17.4,17.7]}];
 let progreso={},mios=new Set();
-function rejilla(c,contenedor){
+function rejilla(c,contenedor,conNumeros=false){
  contenedor.innerHTML="";contenedor.style.gridTemplateColumns=`repeat(${c.cols},1fr)`;
  contenedor.style.gridTemplateRows=`repeat(${c.filas},1fr)`;
  const total=c.cols*c.filas;let tengo=0;
@@ -44,23 +44,27 @@ function rejilla(c,contenedor){
   img.src=`fragmentos/${c.clave}_frag_${String(i).padStart(2,"0")}.jpg`;
   const clave=`${c.clave}_${String(i).padStart(2,"0")}`;
   if(mios.has(clave))tengo++;else img.className="gris";
-  const etiqueta=document.createElement("span");etiqueta.textContent=i;
-  caja.appendChild(img);caja.appendChild(etiqueta);contenedor.appendChild(caja);
+  caja.appendChild(img);
+  if(conNumeros){const etiqueta=document.createElement("span");etiqueta.textContent=i;caja.appendChild(etiqueta);}
+  contenedor.appendChild(caja);
  }
  return tengo;
 }
 function dibujar(){
- document.querySelectorAll(".cuadro").forEach(e=>e.remove());
+ document.querySelectorAll(".cuadro,.clicable").forEach(e=>e.remove());
  COLECCIONES.forEach(c=>{
   const d=document.createElement("div");d.className="cuadro";d.title=c.nombre;
   d.style.left=c.pos[0]+"%";d.style.top=c.pos[1]+"%";d.style.width=c.pos[2]+"%";d.style.height=c.pos[3]+"%";
   const r=document.createElement("div");r.className="rejilla";d.appendChild(r);
-  const tengo=rejilla(c,r);
+  const tengo=rejilla(c,r,false);
   d.onclick=()=>{document.getElementById("zoom").style.display="flex";
    document.getElementById("zoomTitulo").textContent=c.nombre;document.querySelector("#zoom .grande").style.width=c.cols===3?"min(620px,94vw,66vh)":"min(900px,94vw)";
-   const t=rejilla(c,document.getElementById("zoomRejilla"));
+   const t=rejilla(c,document.getElementById("zoomRejilla"),true);
    document.getElementById("zoomInfo").textContent=t+" / "+(c.cols*c.filas)+" fragmentos";};
   document.getElementById("escena").appendChild(d);
+  const zona=document.createElement("div");zona.className="clicable";zona.title=c.nombre+" · clic para ver en grande";
+  zona.style.left=c.pos[0]+"%";zona.style.top=c.pos[1]+"%";zona.style.width=c.pos[2]+"%";zona.style.height=c.pos[3]+"%";
+  zona.onclick=d.onclick;document.getElementById("escena").appendChild(zona);
  });
 }
 async function cargar(){
