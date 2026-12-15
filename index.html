@@ -18,20 +18,20 @@ button{background:#00cfff;color:#04111f;cursor:pointer}
 <header><h1>🐾 Cuartito de Mely</h1><p>Los nueve recuerdos de Eternia · escribe tu usuario de Twitch</p>
 <input id="usuario" placeholder="tu usuario de Twitch"> <button id="buscar">Ver mi colección</button>
 <p id="resumen"></p></header>
-<div class="escena" id="escena"><img src="cuarto.jpg" alt="Cuartito de Mely"></div>
+<div class="escena" id="escena"><img src="cuarto.png" alt="Cuartito de Mely"></div>
 <div id="zoom"><h2 id="zoomTitulo"></h2><div class="grande"><div class="rejilla" id="zoomRejilla"></div></div>
 <p id="zoomInfo"></p><button onclick="document.getElementById('zoom').style.display='none'">Volver al cuartito</button></div>
 <script>
 const COLECCIONES=[
- {clave:"01_ballena",nombre:"La ballena interdimensional",cols:3,filas:3,pos:[12.7,10.0,6.9,10.4]},
- {clave:"04_lago_chocolate",nombre:"El Lago de Chocolate",cols:3,filas:3,pos:[20.2,10.0,6.9,10.4]},
- {clave:"05_gran_arbol",nombre:"El Gran Árbol",cols:3,filas:3,pos:[27.7,10.0,6.9,10.4]},
- {clave:"06_casita",nombre:"La Casita Tradicional",cols:3,filas:3,pos:[64.6,10.0,6.9,10.4]},
- {clave:"07_melio_bosque",nombre:"Melio en el bosque",cols:3,filas:3,pos:[72.1,10.0,6.9,10.4]},
- {clave:"08_mely_bosque",nombre:"Mely en el bosque",cols:3,filas:3,pos:[79.6,10.0,6.9,10.4]},
- {clave:"02_festival",nombre:"Festival Starlight",cols:5,filas:3,pos:[23.0,35.0,16.2,18.8]},
- {clave:"03_descansando",nombre:"Descansando viendo el Gran Árbol",cols:5,filas:3,pos:[42.1,35.0,16.2,18.8]},
- {clave:"09_cafeteria",nombre:"Cafetería Eternia Raíz",cols:5,filas:3,pos:[61.1,35.0,16.2,18.8]}];
+ {clave:"01_ballena",nombre:"La ballena interdimensional",cols:3,filas:3,pos:[12.4,9.6,6.2,11.3]},
+ {clave:"04_lago_chocolate",nombre:"El Lago de Chocolate",cols:3,filas:3,pos:[20.3,9.6,6.2,11.3]},
+ {clave:"05_gran_arbol",nombre:"El Gran Árbol",cols:3,filas:3,pos:[28.1,9.6,6.2,11.3]},
+ {clave:"06_casita",nombre:"La Casita Tradicional",cols:3,filas:3,pos:[65.6,9.6,6.2,11.3]},
+ {clave:"07_melio_bosque",nombre:"Melio en el bosque",cols:3,filas:3,pos:[73.4,9.6,6.2,11.3]},
+ {clave:"08_mely_bosque",nombre:"Mely en el bosque",cols:3,filas:3,pos:[81.3,9.6,6.2,11.3]},
+ {clave:"02_festival",nombre:"Festival Starlight",cols:5,filas:3,pos:[22.6,35.0,17.4,17.7]},
+ {clave:"03_descansando",nombre:"Descansando viendo el Gran Árbol",cols:5,filas:3,pos:[41.1,35.0,17.7,17.7]},
+ {clave:"09_cafeteria",nombre:"Cafetería Eternia Raíz",cols:5,filas:3,pos:[60.0,35.0,17.4,17.7]}];
 let progreso={},mios=new Set();
 function rejilla(c,contenedor){
  contenedor.innerHTML="";contenedor.style.gridTemplateColumns=`repeat(${c.cols},1fr)`;
