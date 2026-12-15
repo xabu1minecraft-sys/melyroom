@@ -1,0 +1,74 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuartito de Mely · Los nueve recuerdos de Eternia</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#05061a;color:#fff;font-family:system-ui,Segoe UI,Arial,sans-serif}
+header{padding:14px;text-align:center}h1{margin:0;text-shadow:0 0 18px #00cfff}
+input,button{padding:10px 16px;border-radius:999px;border:2px solid #315cff;background:#11143a;color:#fff;font-weight:700}
+button{background:#00cfff;color:#04111f;cursor:pointer}
+.escena{position:relative;width:min(1600px,100vw);aspect-ratio:16/9;margin:0 auto}
+.escena>img{width:100%;height:100%;object-fit:cover;display:block}
+.cuadro{position:absolute;cursor:pointer;overflow:hidden;background:#0a0c28}
+.cuadro .rejilla{display:grid;width:100%;height:100%}
+.cuadro img{width:100%;height:100%;object-fit:cover;display:block}
+.gris{filter:grayscale(1) brightness(.55)}
+#zoom{position:fixed;inset:0;background:rgba(3,4,20,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9;padding:20px}
+#zoom .grande{width:min(900px,94vw)}
+#zoom .rejilla{display:grid;width:100%}
+#zoom img{width:100%;height:100%;object-fit:cover;display:block}
+</style></head><body>
+<header><h1>🐾 Cuartito de Mely</h1><p>Los nueve recuerdos de Eternia · escribe tu usuario de Twitch</p>
+<input id="usuario" placeholder="tu usuario de Twitch"> <button id="buscar">Ver mi colección</button>
+<p id="resumen"></p></header>
+<div class="escena" id="escena"><img src="cuarto.jpg" alt="Cuartito de Mely"></div>
+<div id="zoom"><h2 id="zoomTitulo"></h2><div class="grande"><div class="rejilla" id="zoomRejilla"></div></div>
+<p id="zoomInfo"></p><button onclick="document.getElementById('zoom').style.display='none'">Volver al cuartito</button></div>
+<script>
+const COLECCIONES=[
+ {clave:"01_ballena",nombre:"La ballena interdimensional",cols:3,filas:3,pos:[11.1,8.2,6.3,11.2]},
+ {clave:"04_lago_chocolate",nombre:"El Lago de Chocolate",cols:3,filas:3,pos:[18.2,8.2,6.3,11.2]},
+ {clave:"05_gran_arbol",nombre:"El Gran Árbol",cols:3,filas:3,pos:[25.3,8.2,6.3,11.2]},
+ {clave:"06_casita",nombre:"La Casita Tradicional",cols:3,filas:3,pos:[63.9,8.2,6.3,11.2]},
+ {clave:"07_melio_bosque",nombre:"Melio en el bosque",cols:3,filas:3,pos:[71.0,8.2,6.3,11.2]},
+ {clave:"08_mely_bosque",nombre:"Mely en el bosque",cols:3,filas:3,pos:[78.1,8.2,6.3,11.2]},
+ {clave:"02_festival",nombre:"Festival Starlight",cols:5,filas:3,pos:[20.4,32.2,16.2,28.8]},
+ {clave:"03_descansando",nombre:"Descansando viendo el Gran Árbol",cols:5,filas:3,pos:[37.4,32.2,16.2,28.8]},
+ {clave:"09_cafeteria",nombre:"Cafetería Eternia Raíz",cols:5,filas:3,pos:[54.4,32.2,16.2,28.8]}];
+let progreso={},mios=new Set();
+function rejilla(c,contenedor){
+ contenedor.innerHTML="";contenedor.style.gridTemplateColumns=`repeat(${c.cols},1fr)`;
+ contenedor.style.gridTemplateRows=`repeat(${c.filas},1fr)`;
+ const total=c.cols*c.filas;let tengo=0;
+ for(let i=1;i<=total;i++){
+  const img=document.createElement("img");
+  img.src=`fragmentos/${c.clave}_frag_${String(i).padStart(2,"0")}.jpg`;
+  const clave=`${c.clave}_${String(i).padStart(2,"0")}`;
+  if(mios.has(clave))tengo++;else img.className="gris";
+  contenedor.appendChild(img);
+ }
+ return tengo;
+}
+function dibujar(){
+ document.querySelectorAll(".cuadro").forEach(e=>e.remove());
+ COLECCIONES.forEach(c=>{
+  const d=document.createElement("div");d.className="cuadro";d.title=c.nombre;
+  d.style.left=c.pos[0]+"%";d.style.top=c.pos[1]+"%";d.style.width=c.pos[2]+"%";d.style.height=c.pos[3]+"%";
+  const r=document.createElement("div");r.className="rejilla";d.appendChild(r);
+  const tengo=rejilla(c,r);
+  d.onclick=()=>{document.getElementById("zoom").style.display="flex";
+   document.getElementById("zoomTitulo").textContent=c.nombre;
+   const t=rejilla(c,document.getElementById("zoomRejilla"));
+   document.getElementById("zoomInfo").textContent=t+" / "+(c.cols*c.filas)+" fragmentos";};
+  document.getElementById("escena").appendChild(d);
+ });
+}
+async function cargar(){
+ try{progreso=await(await fetch("progreso.json",{cache:"no-store"})).json();}catch(e){progreso={};}
+ const u=document.getElementById("usuario").value.trim().toLowerCase();
+ mios=new Set((progreso[u]||{}).fragmentos||[]);
+ document.getElementById("resumen").textContent=u?((progreso[u]?.nombre||u)+": "+mios.size+" / 99 fragmentos"):"";
+ dibujar();
+}
+document.getElementById("buscar").onclick=cargar;
+const q=new URLSearchParams(location.search).get("usuario");
+if(q)document.getElementById("usuario").value=q;
+cargar();
+</script></body></html>
