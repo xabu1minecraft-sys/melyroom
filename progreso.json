@@ -23,5 +23,19 @@
   "fragmentos": [
    "08_mely_bosque_04"
   ]
+ },
+ "deivmonster": {
+  "nombre": "DeivMonster",
+  "fragmentos": [
+   "01_ballena_01",
+   "01_ballena_02",
+   "01_ballena_03",
+   "01_ballena_04",
+   "01_ballena_05",
+   "01_ballena_06",
+   "01_ballena_07",
+   "01_ballena_08",
+   "01_ballena_09"
+  ]
  }
 }
