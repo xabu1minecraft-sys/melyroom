@@ -9,6 +9,7 @@
  "kasanekuroi": {
   "nombre": "kasanekuroi",
   "fragmentos": [
+   "06_casita_03",
    "09_cafeteria_12"
   ]
  },
@@ -35,7 +36,8 @@
    "01_ballena_06",
    "01_ballena_07",
    "01_ballena_08",
-   "01_ballena_09"
+   "01_ballena_09",
+   "06_casita_03"
   ]
  }
 }
