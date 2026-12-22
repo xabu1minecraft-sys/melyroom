@@ -17,6 +17,7 @@
    "04_lago_chocolate_03",
    "06_casita_03",
    "07_melio_bosque_01",
+   "08_mely_bosque_05",
    "09_cafeteria_12",
    "09_cafeteria_14"
   ]
@@ -57,6 +58,12 @@
  },
  "xpipipupux": {
   "nombre": "xpipipupux",
+  "fragmentos": [
+   "08_mely_bosque_05"
+  ]
+ },
+ "xvoshiva": {
+  "nombre": "xVoshivA",
   "fragmentos": [
    "08_mely_bosque_05"
   ]
