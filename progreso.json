@@ -13,6 +13,7 @@
  "kasanekuroi": {
   "nombre": "kasanekuroi",
   "fragmentos": [
+   "02_festival_01",
    "04_lago_chocolate_01",
    "04_lago_chocolate_03",
    "06_casita_03",
@@ -59,12 +60,14 @@
  "xpipipupux": {
   "nombre": "xpipipupux",
   "fragmentos": [
+   "02_festival_01",
    "08_mely_bosque_05"
   ]
  },
  "xvoshiva": {
   "nombre": "xVoshivA",
   "fragmentos": [
+   "02_festival_01",
    "08_mely_bosque_05"
   ]
  }
