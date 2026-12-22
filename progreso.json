@@ -5,6 +5,7 @@
    "01_ballena_02",
    "02_festival_07",
    "04_lago_chocolate_03",
+   "08_mely_bosque_05",
    "09_cafeteria_12",
    "09_cafeteria_14"
   ]
@@ -49,8 +50,15 @@
    "05_gran_arbol_01",
    "05_gran_arbol_05",
    "06_casita_03",
+   "08_mely_bosque_05",
    "08_mely_bosque_06",
    "09_cafeteria_12"
+  ]
+ },
+ "xpipipupux": {
+  "nombre": "xpipipupux",
+  "fragmentos": [
+   "08_mely_bosque_05"
   ]
  }
 }
