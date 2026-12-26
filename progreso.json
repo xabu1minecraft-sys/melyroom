@@ -3,6 +3,7 @@
   "nombre": "omaru_tw",
   "fragmentos": [
    "01_ballena_02",
+   "01_ballena_06",
    "02_festival_07",
    "02_festival_12",
    "03_descansando_02",
@@ -102,6 +103,7 @@
  "xvoshiva": {
   "nombre": "xVoshivA",
   "fragmentos": [
+   "01_ballena_06",
    "02_festival_01",
    "03_descansando_15",
    "04_lago_chocolate_05",
@@ -122,6 +124,12 @@
   "fragmentos": [
    "01_ballena_04",
    "04_lago_chocolate_08"
+  ]
+ },
+ "david_arg391": {
+  "nombre": "david_arg391",
+  "fragmentos": [
+   "01_ballena_06"
   ]
  }
 }
