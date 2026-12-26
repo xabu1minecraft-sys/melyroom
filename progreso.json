@@ -9,6 +9,7 @@
    "03_descansando_02",
    "04_lago_chocolate_03",
    "04_lago_chocolate_05",
+   "04_lago_chocolate_07",
    "04_lago_chocolate_08",
    "06_casita_08",
    "07_melio_bosque_02",
@@ -43,6 +44,7 @@
    "04_lago_chocolate_01",
    "04_lago_chocolate_03",
    "04_lago_chocolate_05",
+   "04_lago_chocolate_07",
    "04_lago_chocolate_08",
    "06_casita_03",
    "07_melio_bosque_01",
@@ -83,6 +85,7 @@
    "03_descansando_06",
    "04_lago_chocolate_03",
    "04_lago_chocolate_05",
+   "04_lago_chocolate_07",
    "05_gran_arbol_01",
    "05_gran_arbol_05",
    "06_casita_03",
@@ -131,6 +134,12 @@
   "nombre": "david_arg391",
   "fragmentos": [
    "01_ballena_06"
+  ]
+ },
+ "genyiosana": {
+  "nombre": "GenYiOsana",
+  "fragmentos": [
+   "04_lago_chocolate_07"
   ]
  }
 }
